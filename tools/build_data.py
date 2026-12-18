@@ -3,6 +3,7 @@ Usage : python3 -I build_data.py <editions.txt> <suivi.txt> <sortie data.json> [
 Les trois derniers fichiers sont facultatifs (mettre - pour en sauter un).
 On ne garde que le texte (pas de photos, pas de spots, aucun identifiant)."""
 import json, sys, datetime, os, re
+from zoneinfo import ZoneInfo
 SITE = os.path.dirname(os.path.abspath(sys.argv[3]))
 try:
     CREDITS = json.load(open(os.path.join(SITE, "photos-actu", "credits.json"), encoding="utf-8"))
@@ -78,7 +79,6 @@ for _id, d in opt(6):
                      "top": [{k: s(t.get(k)) for k in ("titre", "texte", "date", "source")} | {"url": url(t.get("url"))} for t in d.get("top") or [] if isinstance(t, dict)]})
 semaines.sort(key=lambda x: x["id"] or "", reverse=True)
 
-from zoneinfo import ZoneInfo
 import os, re
 site = os.path.dirname(os.path.abspath(sys.argv[3]))
 galerie = []
